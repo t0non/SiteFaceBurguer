@@ -365,6 +365,19 @@ if (productGallery && products.length) {
     filtersEl.appendChild(button);
   });
 
+  const mobileCategory = document.createElement('label');
+  mobileCategory.className = 'mobile-category';
+  mobileCategory.innerHTML = '<span>Categoria</span><select aria-label="Selecionar categoria"></select>';
+  const categorySelect = mobileCategory.querySelector('select');
+  ['Todos', ...categoryNames].forEach((category) => {
+    const option = document.createElement('option');
+    option.value = category;
+    option.textContent = category === 'Todos' ? 'Todos os produtos' : category;
+    categorySelect.appendChild(option);
+  });
+  filtersEl.after(mobileCategory);
+  categorySelect.addEventListener('change', () => selectCategory(categorySelect.value));
+
   function selectCategory(category) {
     if (staticPage) {
       if (category === activeCategory) return;
@@ -390,6 +403,7 @@ if (productGallery && products.length) {
     filtersEl.querySelectorAll('button').forEach((button) => {
       button.setAttribute('aria-selected', String(button.textContent === activeCategory));
     });
+    categorySelect.value = activeCategory;
     const visible = visibleCards.length;
     countEl.textContent = visible ? `${visible} produto${visible > 1 ? 's' : ''}` : 'Nenhum produto encontrado. Fale com a gente no WhatsApp!';
     renderHero();
