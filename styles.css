@@ -3014,10 +3014,9 @@ body .home-hero h1 .hl-city { font-size: .74em; vertical-align: .08em; padding: 
   .hero-proof li { font-size: 12.5px; }
 }
 
-/* header: botão vermelho sólido e limpo (o fogo fica só no hero) */
-body .hdr-actions .hdr-fire-cta { width: 236px; background: var(--vermelho); border-radius: 10px; box-shadow: 0 6px 16px rgba(173,0,17,.35); transition: background .2s, transform .2s; }
-body .hdr-actions .hdr-fire-cta:hover { background: #c70016; transform: translateY(-1px); }
-body .hdr-fire-face { border: 0 !important; background: transparent !important; color: #fff !important; font-weight: 700 !important; }
+/* O header usa o mesmo efeito de chama do CTA principal. */
+body .hdr-actions .hdr-fire-cta { width: 236px; border-radius: 10px; }
+body .hdr-fire-face { border-radius: inherit; }
 body .hdr-fire-text { white-space: nowrap !important; font-size: 14px; }
 @media (max-width: 960px) { body .hdr-actions .hdr-fire-cta { width: 210px; } }
 @media (max-width: 767px) { body .hdr-actions .hdr-fire-cta { width: 132px !important; } }

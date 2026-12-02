@@ -175,6 +175,39 @@ if (productGallery && products.length) {
   const noteEl = document.querySelector('#orderNote');
   const sendBtn = document.querySelector('#orderSend');
 
+  const orderBody = document.createElement('div');
+  orderBody.className = 'order-body';
+  itemsEl.before(orderBody);
+  orderBody.append(itemsEl, emptyEl);
+  const extrasEl = document.createElement('section');
+  extrasEl.className = 'order-extras';
+  extrasEl.setAttribute('aria-label', 'Sugestões para completar o pedido');
+  orderBody.appendChild(extrasEl);
+
+  const complementCategories = {
+    'Hambúrgueres': ['Complementos', 'Carnes e Frios', 'Materiais de Embalagem'],
+    'Carnes e Frios': ['Hambúrgueres', 'Complementos', 'Materiais de Embalagem'],
+    'Complementos': ['Hambúrgueres', 'Molhos', 'Materiais de Embalagem'],
+    'Molhos': ['Hambúrgueres', 'Complementos', 'Materiais de Embalagem'],
+    'Materiais de Embalagem': ['Hambúrgueres', 'Complementos', 'Molhos'],
+    'Descartáveis': ['Materiais de Embalagem', 'Hambúrgueres', 'Molhos'],
+  };
+  const featuredComplements = {
+    'Hambúrgueres': ['pao-hamburguer-edubom-750', 'cheddar-fatiado-opera'],
+    'Materiais de Embalagem': ['hamburguer-mister-meat-150', 'catchup-galao-predilecta'],
+  };
+  function suggestedProducts(ids) {
+    const category = byId.get(ids[0]).category;
+    const priority = complementCategories[category] || ['Complementos', 'Molhos'];
+    const featured = (featuredComplements[category] || []).map((id) => byId.get(id));
+    const fallback = priority.map((name) => products.find((product) =>
+      product.category === name && !order[product.id]
+    ));
+    return [...featured, ...fallback].filter((product, index, all) =>
+      product && !order[product.id] && all.findIndex((item) => item?.id === product.id) === index
+    ).slice(0, 2);
+  }
+
   const totalUnits = () => Object.values(order).reduce((sum, qty) => sum + qty, 0);
 
   function setQty(id, qty) {
@@ -199,6 +232,7 @@ if (productGallery && products.length) {
     fabCount.textContent = units;
     summaryEl.textContent = ids.length ? `${ids.length} produto${ids.length > 1 ? 's' : ''} · ${units} unidade${units > 1 ? 's' : ''}` : 'Nenhum item ainda';
     emptyEl.hidden = ids.length > 0;
+    orderBody.classList.toggle('is-empty', ids.length === 0);
     sendBtn.disabled = ids.length === 0;
     itemsEl.innerHTML = ids.map((id) => {
       const product = byId.get(id);
@@ -209,7 +243,20 @@ if (productGallery && products.length) {
         <button class="order-remove" type="button" aria-label="Remover ${escapeHtml(product.name)}">×</button>
       </li>`;
     }).join('');
+    const suggestions = ids.length ? suggestedProducts(ids) : [];
+    extrasEl.hidden = suggestions.length === 0;
+    extrasEl.innerHTML = suggestions.length ? `<h3>Complete seu pedido</h3><p>Itens que combinam com sua lista</p><div class="order-extras-list">${suggestions.map((product) => `
+      <div class="order-extra">
+        <img src="${product.image}" alt="" width="48" height="48" loading="lazy">
+        <div><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.detail)}</small></div>
+        <button type="button" data-add="${product.id}" aria-label="Adicionar ${escapeHtml(product.name)} ao pedido">Adicionar</button>
+      </div>`).join('')}</div>` : '';
   }
+
+  extrasEl.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-add]');
+    if (button) setQty(button.dataset.add, 1);
+  });
 
   itemsEl.addEventListener('click', (event) => {
     const li = event.target.closest('li[data-id]');
@@ -227,7 +274,8 @@ if (productGallery && products.length) {
     drawer.setAttribute('aria-hidden', 'false');
     backdrop.hidden = false;
     document.body.classList.add('drawer-open');
-    document.querySelector('#orderClose').focus();
+    drawer.tabIndex = -1;
+    drawer.focus({ preventScroll: true });
   }
   function closeDrawer() {
     drawer.classList.remove('open');
@@ -240,14 +288,6 @@ if (productGallery && products.length) {
   backdrop.addEventListener('click', closeDrawer);
   document.querySelector('#orderClose').addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
-  document.querySelector('#orderClear').addEventListener('click', () => {
-    if (!Object.keys(order).length || !confirm('Limpar todos os itens do pedido?')) return;
-    const ids = Object.keys(order);
-    order = {};
-    saveOrder();
-    renderOrder();
-    ids.forEach((id) => updateCard(byId.get(id)));
-  });
   sendBtn.addEventListener('click', () => {
     const lines = Object.keys(order).map((id) => {
       const product = byId.get(id);
@@ -313,7 +353,7 @@ if (productGallery && products.length) {
         <small>${promo.eyebrow}</small>
         <h3>${promo.title}</h3>
         <p>${promo.text}</p>
-        ${promo.href ? `<a class="promo-cta" href="${promo.href}" target="_blank" rel="noreferrer">${promo.cta} →</a>` : `<button class="promo-cta" type="button">${promo.cta} →</button>`}
+        ${promo.href ? `<a class="promo-cta section-fire-cta" href="${promo.href}" target="_blank" rel="noreferrer"><canvas class="fire-canvas" aria-hidden="true"></canvas><span>${promo.cta}</span></a>` : `<button class="promo-cta section-fire-cta" type="button"><canvas class="fire-canvas" aria-hidden="true"></canvas><span>${promo.cta}</span></button>`}
       </div>
       <div class="promo-art${promo.mascot ? ' has-mascot' : ''}">${art}</div>`;
     if (promo.category) {
