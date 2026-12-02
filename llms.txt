@@ -1,8 +1,9 @@
 # Distribuidora Face Burguer
 
-> Distribuidora de insumos para hamburguerias, lanchonetes e restaurantes em Belo Horizonte e região (MG). Reúne pães, blends e hambúrgueres, carnes, queijos e frios, molhos, materiais de embalagem e descartáveis num pedido só, com entrega própria.
+> Distribuidora de insumos para hamburguerias, pizzarias, lanchonetes e restaurantes em Belo Horizonte e região (MG). Reúne pães, blends e hambúrgueres, carnes, queijos e frios, molhos, materiais de embalagem e descartáveis num pedido só, com entrega própria.
 
-- Base: R. José André Luiz, 588 – Inconfidentes, Contagem – MG
+- Instagram: https://www.instagram.com/faceburguerdistribuidora/
+- Base: R. José André Luiz, 588 – Inconfidentes, Contagem – MG, CEP 32260-030
 - Área de atendimento: Belo Horizonte e região metropolitana (cobertura de cada endereço confirmada pelo WhatsApp)
 - Pedidos e tabela de preços: WhatsApp (31) 97262-7534 – tabela enviada em até 1 hora
 - Entrega: frota própria, direto no estabelecimento
@@ -11,7 +12,7 @@
 ## Páginas
 
 - [Página inicial](https://sitefaceburguer.vercel.app/): visão geral, como funciona e marcas parceiras
-- [Catálogo de produtos](https://sitefaceburguer.vercel.app/produtos.html): insumos por categoria (hambúrgueres, carnes e frios, complementos, molhos, embalagens, descartáveis)
-- [Sobre a Face Burguer](https://sitefaceburguer.vercel.app/sobre.html): quem somos, missão, atuação e valores
-- [Onde atendemos](https://sitefaceburguer.vercel.app/onde-atendemos.html): bairros de Belo Horizonte e cidades da região
-- [Contato](https://sitefaceburguer.vercel.app/contato.html): WhatsApp, telefone, endereço e perguntas frequentes
+- [Catálogo de produtos](https://sitefaceburguer.vercel.app/produtos): insumos por categoria (hambúrgueres, carnes e frios, complementos, molhos, embalagens, descartáveis)
+- [Sobre a Face Burguer](https://sitefaceburguer.vercel.app/sobre): quem somos, missão, atuação e valores
+- [Onde atendemos](https://sitefaceburguer.vercel.app/onde-atendemos): bairros das 9 regiões de Belo Horizonte, bairros de Contagem e Betim e 22 cidades da região metropolitana
+- [Contato](https://sitefaceburguer.vercel.app/contato): WhatsApp, telefone, endereço e perguntas frequentes

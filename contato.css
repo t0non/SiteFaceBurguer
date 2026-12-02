@@ -98,3 +98,5 @@
 .contact-details + .contact-faq,.area-section + .contact-details,.about-block + .contact-details{margin-top:0}
 @media(max-width:850px){.area-regions{grid-template-columns:1fr 1fr}.about-facts dl{grid-template-columns:1fr}.about-steps{grid-template-columns:1fr}.about-block,.about-facts{margin-bottom:56px}}
 @media(max-width:600px){.about-facts{padding:24px 20px}.about-facts dl>div{grid-template-columns:1fr;gap:3px}.about-values{grid-template-columns:1fr}.about-block>p:not(.contact-eyebrow){font-size:16px;line-height:1.65}.about-block h2,.area-section h2{font-size:28px}.area-regions,.area-cities{grid-template-columns:1fr}.area-region{padding:20px 18px}.area-section{margin-bottom:60px}}
+.area-regions.area-regions-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:600px){.area-regions.area-regions-2{grid-template-columns:1fr}}
