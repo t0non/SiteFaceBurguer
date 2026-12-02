@@ -173,3 +173,18 @@ body .product-card .qty button { box-shadow: none; }
 .order-drawer .order-close { background: transparent; border-radius: 0; }
 .order-drawer .order-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
 .order-drawer:focus { outline: none; }
+
+/* Celular: busca e seletor de categoria mais altos; fonte 16px evita o zoom automático do iPhone */
+@media (max-width: 767px) {
+  body .products-page .product-search { height: 58px; min-height: 58px; font-size: 16px; padding-left: 46px; }
+  body .products-page .mobile-category { gap: 8px; font-size: 14px; }
+  body .products-page .mobile-category select {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 58px;
+    min-height: 58px;
+    padding: 0 48px 0 16px;
+    font-size: 16px;
+    background: #fff url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23113080" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="m6 9 6 6 6-6"/%3E%3C/svg%3E') no-repeat right 16px center / 20px;
+  }
+}
