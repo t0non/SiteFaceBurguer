@@ -11,8 +11,14 @@
 
 ## Páginas
 
-- [Página inicial](https://sitefaceburguer.vercel.app/): visão geral, como funciona e marcas parceiras
-- [Catálogo de produtos](https://sitefaceburguer.vercel.app/produtos): insumos por categoria (hambúrgueres, carnes e frios, complementos, molhos, embalagens, descartáveis)
-- [Sobre a Face Burguer](https://sitefaceburguer.vercel.app/sobre): quem somos, missão, atuação e valores
-- [Onde atendemos](https://sitefaceburguer.vercel.app/onde-atendemos): bairros das 9 regiões de Belo Horizonte, bairros de Contagem e Betim e 22 cidades da região metropolitana
-- [Contato](https://sitefaceburguer.vercel.app/contato): WhatsApp, telefone, endereço e perguntas frequentes
+- [Página inicial](https://faceburguerdistribuidora.com.br/): visão geral, como funciona e marcas parceiras
+- [Catálogo de produtos](https://faceburguerdistribuidora.com.br/produtos): insumos por categoria (hambúrgueres, carnes e frios, complementos, molhos, embalagens, descartáveis)
+- [Hambúrgueres para hamburgueria](https://faceburguerdistribuidora.com.br/produtos/hamburgueres): Mister Meat, Mar&Mar, Rezende, Faroeste e Alimenta, de 36 g a 150 g
+- [Bacon, queijos e frios](https://faceburguerdistribuidora.com.br/produtos/carnes-e-frios): bacon em cubo e fatiado, cheddar, mussarela, calabresa, frango desfiado, salsicha
+- [Pão de hambúrguer e batatas](https://faceburguerdistribuidora.com.br/produtos/complementos): pães É Du Bom, Lux e Master Pães, batata McCain, Bem Brasil e Sadia
+- [Molhos em galão e sachê](https://faceburguerdistribuidora.com.br/produtos/molhos): Heinz, Cepêra, Predilecta, Maréia, Billy & Jack, Alheiro
+- [Embalagens para delivery](https://faceburguerdistribuidora.com.br/produtos/embalagens): hamburgueiras H1/H2/H3, caixas de pizza, marmitex, sacolas
+- [Descartáveis](https://faceburguerdistribuidora.com.br/produtos/descartaveis): copos, pratos, talheres, guardanapos, luvas e toucas
+- [Sobre a Face Burguer](https://faceburguerdistribuidora.com.br/sobre): quem somos, missão, atuação e valores
+- [Onde atendemos](https://faceburguerdistribuidora.com.br/onde-atendemos): bairros das 9 regiões de Belo Horizonte, bairros de Contagem e Betim e 22 cidades da região metropolitana
+- [Contato](https://faceburguerdistribuidora.com.br/contato): WhatsApp, telefone, endereço e perguntas frequentes

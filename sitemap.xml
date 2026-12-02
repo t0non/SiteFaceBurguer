@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sitefaceburguer.vercel.app/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
-  <url><loc>https://sitefaceburguer.vercel.app/produtos</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
-  <url><loc>https://sitefaceburguer.vercel.app/onde-atendemos</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://sitefaceburguer.vercel.app/sobre</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
-  <url><loc>https://sitefaceburguer.vercel.app/contato</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/produtos</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/produtos/hamburgueres</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/produtos/carnes-e-frios</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/produtos/complementos</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/produtos/molhos</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/produtos/embalagens</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/produtos/descartaveis</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/onde-atendemos</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/sobre</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://faceburguerdistribuidora.com.br/contato</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
 </urlset>

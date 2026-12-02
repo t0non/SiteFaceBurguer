@@ -27,11 +27,13 @@ document.querySelectorAll('.faq details').forEach((item) => {
 });
 
 const products = window.FACE_PRODUCTS || [];
+// root-relative image paths so pages inside /produtos/ load them too
+products.forEach((product) => { if (!product.image.startsWith('/')) product.image = `/${product.image}`; });
 const normalize = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const slugify = (text) => normalize(text).replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const categoryNames = [...new Set(products.map((product) => product.category))];
 const WHATSAPP = '5531972627534';
-const img = (slug) => `assets/products/${slug}.webp`;
+const img = (slug) => `/assets/products/${slug}.webp`;
 const escapeHtml = (text) => text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* Banner at the top of the products page, one per category */
@@ -125,7 +127,21 @@ if (productGallery && products.length) {
   const filtersEl = document.querySelector('#productFilters');
   const searchEl = document.querySelector('#productSearch');
   const countEl = document.querySelector('#productCount');
-  const requested = new URLSearchParams(location.search).get('categoria');
+  /* each category has its own page (SEO); old ?categoria= links are sent there */
+  const CATEGORY_PAGES = {
+    hamburgueres: '/produtos/hamburgueres',
+    'carnes-e-frios': '/produtos/carnes-e-frios',
+    complementos: '/produtos/complementos',
+    molhos: '/produtos/molhos',
+    'materiais-de-embalagem': '/produtos/embalagens',
+    descartaveis: '/produtos/descartaveis',
+  };
+  const staticPage = document.body.dataset.static === '1';
+  const queryCategory = new URLSearchParams(location.search).get('categoria');
+  if (queryCategory && CATEGORY_PAGES[queryCategory] && !document.body.dataset.categoria) {
+    location.replace(CATEGORY_PAGES[queryCategory]);
+  }
+  const requested = document.body.dataset.categoria || queryCategory;
   let activeCategory = categoryNames.find((category) => slugify(category) === requested) || 'Todos';
 
   /* ---------- order list (saved in this browser) ---------- */
@@ -243,6 +259,7 @@ if (productGallery && products.length) {
   });
 
   /* ---------- product cards ---------- */
+  productGallery.innerHTML = ''; // replaces the cards written in the HTML for search engines
   products.forEach((product) => {
     const card = document.createElement('article');
     card.className = 'product-card';
@@ -286,7 +303,7 @@ if (productGallery && products.length) {
     const tile = document.createElement('article');
     tile.className = `promo-tile promo-${promo.theme}`;
     const art = promo.mascot
-      ? '<img class="promo-mascot" src="assets/mascote/mascote-faceburguer.svg" alt="" loading="lazy">'
+      ? '<img class="promo-mascot" src="/assets/mascote/mascote-faceburguer.svg" alt="" loading="lazy">'
       : promo.images.map((slug) => `<img src="${img(slug)}" alt="" loading="lazy">`).join('');
     tile.innerHTML = `
       <div class="promo-copy">
@@ -326,6 +343,7 @@ if (productGallery && products.length) {
   function renderHero() {
     const hero = CATEGORY_HERO[activeCategory] || CATEGORY_HERO.Todos;
     const name = activeCategory === 'Todos' ? 'Todos os produtos' : activeCategory;
+    if (staticPage) return; // title, H1 and hero are already written in the HTML
     document.querySelector('#heroCrumb').textContent = name;
     document.querySelector('#heroEyebrow').textContent = hero.eyebrow;
     document.querySelector('#categoryTitle').textContent = hero.title;
@@ -345,6 +363,11 @@ if (productGallery && products.length) {
   });
 
   function selectCategory(category) {
+    if (staticPage) {
+      if (category === activeCategory) return;
+      location.href = category === 'Todos' ? '/produtos' : (CATEGORY_PAGES[slugify(category)] || '/produtos');
+      return;
+    }
     activeCategory = category;
     const url = new URL(location.href);
     if (category === 'Todos') url.searchParams.delete('categoria');

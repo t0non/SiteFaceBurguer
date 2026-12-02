@@ -1,4 +1,12 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/produtos", "has": [{ "type": "query", "key": "categoria", "value": "hamburgueres" }], "destination": "/produtos/hamburgueres", "permanent": true },
+    { "source": "/produtos", "has": [{ "type": "query", "key": "categoria", "value": "carnes-e-frios" }], "destination": "/produtos/carnes-e-frios", "permanent": true },
+    { "source": "/produtos", "has": [{ "type": "query", "key": "categoria", "value": "complementos" }], "destination": "/produtos/complementos", "permanent": true },
+    { "source": "/produtos", "has": [{ "type": "query", "key": "categoria", "value": "molhos" }], "destination": "/produtos/molhos", "permanent": true },
+    { "source": "/produtos", "has": [{ "type": "query", "key": "categoria", "value": "materiais-de-embalagem" }], "destination": "/produtos/embalagens", "permanent": true },
+    { "source": "/produtos", "has": [{ "type": "query", "key": "categoria", "value": "descartaveis" }], "destination": "/produtos/descartaveis", "permanent": true }
+  ]
 }

@@ -14,6 +14,11 @@ class CleanUrlHandler(http.server.SimpleHTTPRequestHandler):
     def _route(self):
         parts = urlsplit(self.path)
         path = parts.path
+        if path != "/" and path.endswith("/"):  # trailingSlash: false
+            self.send_response(308)
+            self.send_header("Location", urlunsplit(("", "", path.rstrip("/"), parts.query, parts.fragment)))
+            self.end_headers()
+            return False
         if path.endswith(".html"):
             clean = "/" if path == "/index.html" else path[:-5]
             self.send_response(308)
@@ -24,7 +29,19 @@ class CleanUrlHandler(http.server.SimpleHTTPRequestHandler):
             candidate = os.path.join(ROOT, path.lstrip("/") + ".html")
             if os.path.isfile(candidate):
                 self.path = urlunsplit(("", "", path + ".html", parts.query, ""))
+        if not os.path.exists(self.translate_path(self.path)):
+            self._send_404()
+            return False
         return True
+
+    def _send_404(self):
+        body = open(os.path.join(ROOT, "404.html"), "rb").read()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def do_GET(self):
         if self._route():

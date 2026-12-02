@@ -1,0 +1,20 @@
+/* Bloco de texto (SEO) e FAQ das páginas de catálogo */
+.catalog-seo{background:#f3f5f7;padding:var(--section-y,72px) var(--gutter,32px)}
+.catalog-seo-inner{max-width:var(--container,1200px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+.catalog-seo h2{font-family:var(--font-head);font-size:clamp(26px,2.6vw,34px);line-height:1.2;letter-spacing:-.03em;color:var(--azul-marinho,#0A1F4F);margin:0 0 18px}
+.catalog-seo-copy p{font-family:var(--font-body);font-size:16.5px;line-height:1.75;color:#34425e;margin:0 0 14px}
+.catalog-seo-copy p a{color:var(--vermelho,#ad0011);font-weight:700}
+.catalog-seo-copy p a:hover{text-decoration:underline}
+.catalog-seo-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.catalog-seo-cats a{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #dbe1e9;color:var(--azul-marinho,#0A1F4F);font-size:14px;font-weight:700;transition:border-color .2s,color .2s}
+.catalog-seo-cats a:hover{border-color:var(--vermelho-vivo,#E3202A);color:var(--vermelho-vivo,#E3202A)}
+.catalog-seo-cats a[aria-current="page"]{background:var(--azul-marinho,#0A1F4F);border-color:var(--azul-marinho,#0A1F4F);color:#fff}
+.catalog-faq-list{border-top:1px solid #dbe1e9}
+.catalog-faq-list details{border-bottom:1px solid #dbe1e9}
+.catalog-faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-family:var(--font-head);font-size:17px;font-weight:750;color:var(--azul-marinho,#0A1F4F)}
+.catalog-faq-list summary::-webkit-details-marker{display:none}
+.catalog-faq-list summary::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--vermelho-vivo,#E3202A);font-size:20px;font-weight:600;line-height:1;transition:transform .2s}
+.catalog-faq-list details[open] summary::after{transform:rotate(45deg)}
+.catalog-faq-list details p{margin:0 0 18px;font-size:15.5px;line-height:1.7;color:#34425e}
+@media(max-width:850px){.catalog-seo-inner{grid-template-columns:1fr;gap:36px}}
+@media(max-width:600px){.catalog-seo{padding:52px 20px}.catalog-seo h2{font-size:26px}.catalog-seo-copy p{font-size:15.5px;line-height:1.65}.catalog-faq-list summary{font-size:16px}}
