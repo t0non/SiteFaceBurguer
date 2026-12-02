@@ -3400,3 +3400,15 @@ body .how-it-works .how-title-icon img { width: 1.15em; height: 1.15em; }
   body .how-it-works .how-step h3 { font-size: 20px !important; }
   body .how-it-works .how-step p { font-size: 15.5px !important; }
 }
+
+/* =====================================================================
+   "TUDO PARA SUA HAMBURGUERIA VENDER MAIS" — ícones e textos maiores
+   ===================================================================== */
+body .home-supply .home-benefit-icon,
+body .home-supply .home-benefit-icon img { width: 110px !important; height: 110px !important; }
+body .home-supply .home-benefits li { font-size: 18px !important; line-height: 1.35 !important; }
+@media (max-width: 767px) {
+  body .home-supply .home-benefit-icon,
+  body .home-supply .home-benefit-icon img { width: 92px !important; height: 92px !important; }
+  body .home-supply .home-benefits li { font-size: 16.5px !important; }
+}
