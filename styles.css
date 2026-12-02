@@ -3381,3 +3381,22 @@ body .home-hero h1 .hl-blend.hl-logo {
     .021em .021em 0 #fff, -.021em .021em 0 #fff, .021em -.021em 0 #fff, -.021em -.021em 0 #fff !important;
   padding-inline: .06em;
 }
+
+/* =====================================================================
+   COMO FUNCIONA — ícones e textos maiores (PC e celular)
+   ===================================================================== */
+body .how-it-works .how-step-icon { width: 84px !important; height: 84px !important; margin-bottom: 18px !important; }
+body .how-it-works .how-step-number { font-size: 14px !important; margin-bottom: 8px !important; }
+body .how-it-works .how-step h3 { font-size: 21px !important; margin-bottom: 6px !important; }
+body .how-it-works .how-step p { font-size: 16px !important; line-height: 1.45; }
+body .how-it-works .how-title-icon img { width: 1.15em; height: 1.15em; }
+@media (min-width: 768px) {
+  /* setas acompanham o novo centro dos ícones (84px) */
+  body .how-it-works .how-step:not(:last-child)::after { top: 42px !important; left: calc(50% + 60px) !important; width: calc(100% + 24px - 120px) !important; }
+  body .how-it-works .how-step:not(:last-child)::before { top: 38px !important; left: calc(150% + 24px - 60px - 10px) !important; }
+}
+@media (max-width: 767px) {
+  body .how-it-works .how-step-icon { width: 76px !important; height: 76px !important; margin-bottom: 14px !important; }
+  body .how-it-works .how-step h3 { font-size: 20px !important; }
+  body .how-it-works .how-step p { font-size: 15.5px !important; }
+}
