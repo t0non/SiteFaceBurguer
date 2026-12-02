@@ -3372,3 +3372,12 @@ body .supply-confidence-cta svg.cta-wa-icon { width: 22px; height: 22px; fill: c
   .section-fire-cta { width: 100%; max-width: 380px; }
 }
 @media (prefers-reduced-motion: reduce) { .section-fire-cta { animation: none; } }
+
+/* contorno branco do "nunca mais para" um pouco mais fino */
+body .home-hero h1 .hl-blend.hl-logo {
+  -webkit-text-stroke: .09em #fff !important;
+  text-shadow:
+    .03em 0 0 #fff, -.03em 0 0 #fff, 0 .03em 0 #fff, 0 -.03em 0 #fff,
+    .021em .021em 0 #fff, -.021em .021em 0 #fff, .021em -.021em 0 #fff, -.021em -.021em 0 #fff !important;
+  padding-inline: .06em;
+}
