@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# Buscadores e assistentes de IA podem ler o site
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://sitefaceburguer.vercel.app/sitemap.xml
