@@ -3412,3 +3412,7 @@ body .home-supply .home-benefits li { font-size: 18px !important; line-height: 1
   body .home-supply .home-benefit-icon img { width: 92px !important; height: 92px !important; }
   body .home-supply .home-benefits li { font-size: 16.5px !important; }
 }
+
+/* Logística própria: sem a bola azul atrás da van (cobria título e texto no celular) */
+body .owned-logistics-visual::before { content: none !important; display: none !important; }
+body .owned-logistics-route { display: none !important; }
