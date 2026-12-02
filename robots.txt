@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 # Buscadores e assistentes de IA podem ler o site
 User-agent: GPTBot

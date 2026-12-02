@@ -51,6 +51,14 @@ class CleanUrlHandler(http.server.SimpleHTTPRequestHandler):
         if self._route():
             super().do_HEAD()
 
+    def do_POST(self):
+        # Métricas (/api/track) só funcionam no Vercel; aqui o envio é aceito e descartado.
+        if self.path.startswith("/api/"):
+            self.send_response(204)
+            self.end_headers()
+        else:
+            self.send_error(405)
+
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 5500

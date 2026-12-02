@@ -197,7 +197,6 @@ a.hdr-ico:hover{background:#ffffff2b}
 .offer-tag{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--branco);color:var(--vermelho)}
 .offer-text{font-weight:500}
 .offer-cta{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:#fff;color:var(--red);transition:transform .2s}
-.offer-cta:after{content:"→"}
 .offer-bar:hover .offer-cta{transform:translateX(3px)}
 
 /* ===== Header: medium screens ===== */

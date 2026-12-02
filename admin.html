@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel de métricas | Face Burguer</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0A1F4F; --blue: #113080; --red: #ad0011; --red-vivo: #E3202A; --line: #e3e7ee; --muted: #5d6b84; --bg: #f5f7fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--navy); }
+    header { background: var(--blue); color: #fff; }
+    .bar { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .bar img { height: 40px; }
+    .bar h1 { font-size: 18px; margin: 0; font-weight: 700; flex: 1; }
+    .bar select, .bar button { font: inherit; font-size: 14px; border-radius: 8px; border: 1px solid #ffffff55; background: #ffffff18; color: #fff; padding: 8px 12px; cursor: pointer; }
+    .bar select option { color: var(--navy); }
+    main { max-width: 1240px; margin: 0 auto; padding: 24px; }
+    .login { max-width: 380px; margin: 12vh auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
+    .login h2 { margin: 0 0 6px; font-size: 22px; }
+    .login p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    input, select.field { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #ccd3df; border-radius: 8px; color: var(--navy); background: #fff; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: 15px; border: 0; border-radius: 8px; padding: 12px 18px; background: var(--red); color: #fff; cursor: pointer; }
+    .btn:hover { background: #c70016; }
+    .error { color: var(--red); font-size: 14px; margin: 10px 0 0; min-height: 20px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+    .kpi small { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .kpi strong { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+    .kpi span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; min-width: 0; }
+    .card.wide { grid-column: 1 / -1; }
+    .card h3 { margin: 0 0 4px; font-size: 16px; }
+    .card .hint { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    .rank { list-style: none; margin: 0; padding: 0; }
+    .rank li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 7px 0; border-bottom: 1px solid #f0f2f6; font-size: 14px; }
+    .rank li:last-child { border-bottom: 0; }
+    .rank .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rank .val { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .rank .track { grid-column: 1 / -1; height: 5px; background: #eef1f6; border-radius: 3px; overflow: hidden; }
+    .rank .fill { height: 100%; background: var(--blue); border-radius: 3px; }
+    .empty { color: var(--muted); font-size: 14px; margin: 0; }
+    .funnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .step { border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+    .step small { color: var(--muted); font-size: 12.5px; display: block; }
+    .step strong { font-size: 24px; }
+    .step span { display: block; font-size: 12.5px; color: var(--blue); font-weight: 600; margin-top: 2px; }
+    .chart-box { position: relative; height: 280px; }
+    .utm { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .utm label { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+    .utm-out { display: flex; gap: 8px; margin-top: 14px; }
+    .utm-out input { font-size: 14px; background: var(--bg); }
+    .notice { background: #fff8e6; border: 1px solid #f3d98a; color: #6b4b00; border-radius: 10px; padding: 14px 16px; font-size: 14px; margin-bottom: 16px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) { main { padding: 16px; } .grid { grid-template-columns: 1fr; } .kpi strong { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <img src="/logo_faceburguer.avif" alt="Face Burguer" />
+      <h1>Painel de métricas</h1>
+      <select id="range" aria-label="Período" hidden>
+        <option value="7">Últimos 7 dias</option>
+        <option value="30" selected>Últimos 30 dias</option>
+        <option value="90">Últimos 90 dias</option>
+      </select>
+      <button id="logout" type="button" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <form class="login" id="login">
+      <h2>Entrar</h2>
+      <p>Digite a senha do painel para ver as métricas do site.</p>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Senha do painel" required />
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="btn" type="submit" style="width:100%">Ver métricas</button>
+    </form>
+
+    <section id="dash" hidden>
+      <div class="notice" id="notice" hidden></div>
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid">
+        <div class="card wide">
+          <h3>Visitas por dia</h3>
+          <p class="hint">Pessoas únicas, visualizações de página e contatos no WhatsApp.</p>
+          <div class="chart-box"><canvas id="chart" aria-label="Gráfico de visitas por dia" role="img"></canvas></div>
+        </div>
+
+        <div class="card wide">
+          <h3>Funil do pedido</h3>
+          <p class="hint">Quantas visitas chegaram a cada etapa (cada visita conta uma vez). Chamaram no WhatsApp inclui o envio do carrinho.</p>
+          <div class="funnel" id="funnel"></div>
+        </div>
+
+        <div class="card"><h3>Páginas mais vistas</h3><p class="hint">Visualizações por página.</p><ul class="rank" id="r-page"></ul></div>
+        <div class="card"><h3>De onde vêm as visitas</h3><p class="hint">Google, ChatGPT, Instagram, anúncios ou direto.</p><ul class="rank" id="r-src"></ul></div>
+        <div class="card"><h3>Origem dos contatos no WhatsApp</h3><p class="hint">Quem clicou no WhatsApp veio de onde.</p><ul class="rank" id="r-wasrc"></ul></div>
+        <div class="card"><h3>Campanhas (UTM)</h3><p class="hint">origem | mídia | campanha dos links marcados.</p><ul class="rank" id="r-utm"></ul></div>
+        <div class="card"><h3>Categorias mais clicadas</h3><p class="hint">Cliques em categorias no site todo.</p><ul class="rank" id="r-cat"></ul></div>
+        <div class="card"><h3>Produtos mais colocados no carrinho</h3><p class="hint">Cliques em “Adicionar ao pedido”.</p><ul class="rank" id="r-add"></ul></div>
+        <div class="card"><h3>Botões de WhatsApp mais clicados</h3><p class="hint">Qual botão gerou o contato.</p><ul class="rank" id="r-wa"></ul></div>
+        <div class="card"><h3>Páginas que mais geram WhatsApp</h3><p class="hint">Em qual página a pessoa estava ao clicar.</p><ul class="rank" id="r-wapage"></ul></div>
+        <div class="card"><h3>O que procuram no catálogo</h3><p class="hint">Termos digitados na busca de produtos.</p><ul class="rank" id="r-search"></ul></div>
+        <div class="card"><h3>Cidades dos visitantes</h3><p class="hint">Aproximada, pela conexão de internet.</p><ul class="rank" id="r-city"></ul></div>
+        <div class="card"><h3>Celular x computador</h3><p class="hint">Aparelho usado na visita.</p><ul class="rank" id="r-dev"></ul></div>
+        <div class="card"><h3>Pedidos pelo carrinho por origem</h3><p class="hint">Quem enviou a lista do carrinho veio de onde.</p><ul class="rank" id="r-ordersrc"></ul></div>
+        <div class="card"><h3>Links quebrados acessados</h3><p class="hint">Endereços que caíram na página 404.</p><ul class="rank" id="r-nf"></ul></div>
+
+        <div class="card wide">
+          <h3>Gerador de link com UTM</h3>
+          <p class="hint">Use estes links no Instagram, anúncios e WhatsApp para saber exatamente de onde veio cada visita.</p>
+          <div class="utm">
+            <label>Página
+              <select class="field" id="u-page">
+                <option value="/">Página inicial</option>
+                <option value="/produtos">Catálogo</option>
+                <option value="/produtos/hamburgueres">Hambúrgueres</option>
+                <option value="/produtos/carnes-e-frios">Carnes e frios</option>
+                <option value="/produtos/complementos">Pães e complementos</option>
+                <option value="/produtos/molhos">Molhos</option>
+                <option value="/produtos/embalagens">Embalagens</option>
+                <option value="/produtos/descartaveis">Descartáveis</option>
+                <option value="/onde-atendemos">Onde atendemos</option>
+                <option value="/contato">Contato</option>
+              </select>
+            </label>
+            <label>Origem (utm_source)
+              <select class="field" id="u-source">
+                <option value="instagram">Instagram</option>
+                <option value="facebook">Facebook</option>
+                <option value="google">Google</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="tiktok">TikTok</option>
+                <option value="email">E-mail</option>
+              </select>
+            </label>
+            <label>Mídia (utm_medium)
+              <select class="field" id="u-medium">
+                <option value="bio">Link da bio</option>
+                <option value="stories">Stories</option>
+                <option value="post">Post</option>
+                <option value="cpc">Anúncio pago (cpc)</option>
+                <option value="status">Status do WhatsApp</option>
+                <option value="lista">Lista de transmissão</option>
+              </select>
+            </label>
+            <label>Campanha (utm_campaign)
+              <input id="u-campaign" placeholder="black-novembro" />
+            </label>
+          </div>
+          <div class="utm-out">
+            <input id="u-out" readonly aria-label="Link gerado" />
+            <button class="btn" id="u-copy" type="button">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script>
+  (() => {
+    const SITE = 'https://faceburguerdistribuidora.com.br';
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => Number(n || 0).toLocaleString('pt-BR');
+    const pct = (a, b) => (b ? `${(a / b * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%` : '–');
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const PAGE_NAMES = { '/': 'Página inicial', '/produtos': 'Catálogo', '/produtos/hamburgueres': 'Hambúrgueres', '/produtos/carnes-e-frios': 'Carnes e frios', '/produtos/complementos': 'Pães e complementos', '/produtos/molhos': 'Molhos', '/produtos/embalagens': 'Embalagens', '/produtos/descartaveis': 'Descartáveis', '/onde-atendemos': 'Onde atendemos', '/sobre': 'Sobre', '/contato': 'Contato' };
+    let chart;
+
+    function rank(id, items, { names, empty = 'Ainda sem dados no período.' } = {}) {
+      const el = $(id);
+      if (!items || !items.length) { el.innerHTML = `<p class="empty">${empty}</p>`; return; }
+      const max = items[0].total || 1;
+      el.innerHTML = items.slice(0, 12).map(({ nome, total }) => {
+        const label = names && names[nome] ? `${names[nome]} <span style="color:#8a96ab">${esc(nome)}</span>` : esc(nome);
+        return `<li><span class="name" title="${esc(nome)}">${label}</span><span class="val">${fmt(total)}</span><span class="track"><span class="fill" style="width:${Math.max(3, total / max * 100)}%"></span></span></li>`;
+      }).join('');
+    }
+
+    function render(data) {
+      const t = data.totais;
+      const contacts = t.wa + t.order;
+      $('kpis').innerHTML = [
+        ['Visitantes hoje', fmt(data.hoje?.visitantes), `${fmt(data.hoje?.visualizacoes)} visualizações`],
+        ['Visitantes no mês', fmt(data.mes.atual), `mês anterior: ${fmt(data.mes.anterior)}`],
+        ['Visitas no período', fmt(t.visits), `${fmt(t.pv)} visualizações de página`],
+        ['Contatos no WhatsApp', fmt(contacts), `${fmt(t.wa)} cliques + ${fmt(t.order)} pedidos do carrinho`],
+        ['Conversão', pct(Math.min(t.conv, t.visits), t.visits), `${fmt(t.conv)} visitas chamaram no WhatsApp`],
+        ['Itens no carrinho', fmt(t.add), `${fmt(t.units)} unidades em pedidos enviados`],
+      ].map(([label, value, sub]) => `<div class="kpi"><small>${label}</small><strong>${value}</strong><span>${sub}</span></div>`).join('');
+
+      $('funnel').innerHTML = [
+        ['Visitas', t.visits, null],
+        ['Adicionaram produto', t.add1, t.visits],
+        ['Abriram o carrinho', t.cart1, t.visits],
+        ['Enviaram pedido do carrinho', t.order1, t.visits],
+        ['Chamaram no WhatsApp', t.conv, t.visits],
+      ].map(([label, value, base]) => `<div class="step"><small>${label}</small><strong>${fmt(value)}</strong>${base !== null ? `<span>${pct(value, base)} das visitas</span>` : '<span>&nbsp;</span>'}</div>`).join('');
+
+      const r = data.rankings;
+      rank('r-page', r.page, { names: PAGE_NAMES });
+      rank('r-src', r.src);
+      rank('r-wasrc', r.wasrc);
+      rank('r-utm', r.utm, { empty: 'Nenhuma visita com UTM ainda. Use o gerador de links abaixo.' });
+      rank('r-cat', r.cat);
+      rank('r-add', r.add);
+      rank('r-wa', r.wa);
+      rank('r-wapage', r.wapage, { names: PAGE_NAMES });
+      rank('r-search', r.search);
+      rank('r-city', r.city, { empty: 'A cidade aparece quando o site estiver no Vercel.' });
+      rank('r-dev', r.dev);
+      rank('r-ordersrc', r.ordersrc);
+      rank('r-nf', r.nf, { empty: 'Nenhum link quebrado acessado.' });
+
+      const labels = data.serie.map((d) => d.dia.slice(8, 10) + '/' + d.dia.slice(5, 7));
+      const sets = [
+        { label: 'Visitantes', data: data.serie.map((d) => d.visitantes), borderColor: '#113080', backgroundColor: '#113080', tension: .3 },
+        { label: 'Visualizações', data: data.serie.map((d) => d.visualizacoes), borderColor: '#8fa3d1', backgroundColor: '#8fa3d1', tension: .3 },
+        { label: 'Contatos WhatsApp', data: data.serie.map((d) => d.whatsapp + d.pedidos), borderColor: '#E3202A', backgroundColor: '#E3202A', tension: .3 },
+      ];
+      if (window.Chart) {
+        if (chart) chart.destroy();
+        chart = new Chart($('chart'), {
+          type: 'line',
+          data: { labels, datasets: sets },
+          options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }, plugins: { legend: { position: 'bottom' } } },
+        });
+      }
+    }
+
+    async function load() {
+      const password = sessionStorage.getItem('fb_admin');
+      if (!password) return showLogin();
+      const response = await fetch(`/api/stats?dias=${$('range').value}`, { headers: { Authorization: `Bearer ${password}` } });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401) { sessionStorage.removeItem('fb_admin'); return showLogin('Senha incorreta.'); }
+      if (!response.ok) { showDash(); $('notice').hidden = false; $('notice').textContent = data.error || 'Não foi possível carregar as métricas.'; return; }
+      showDash();
+      $('notice').hidden = true;
+      render(data);
+    }
+
+    function showLogin(message = '') {
+      $('login').hidden = false; $('dash').hidden = true; $('range').hidden = true; $('logout').hidden = true;
+      $('loginError').textContent = message;
+    }
+    function showDash() {
+      $('login').hidden = true; $('dash').hidden = false; $('range').hidden = false; $('logout').hidden = false;
+    }
+
+    $('login').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = $('password').value.trim();
+      if (!value) { $('loginError').textContent = 'Digite a senha.'; return; }
+      sessionStorage.setItem('fb_admin', value);
+      load();
+    });
+    $('password').addEventListener('input', () => { $('loginError').textContent = ''; });
+    $('range').addEventListener('change', load);
+    $('logout').addEventListener('click', () => { sessionStorage.removeItem('fb_admin'); showLogin(); });
+
+    function buildUtm() {
+      const campaign = $('u-campaign').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      const params = new URLSearchParams({ utm_source: $('u-source').value, utm_medium: $('u-medium').value });
+      if (campaign) params.set('utm_campaign', campaign);
+      $('u-out').value = `${SITE}${$('u-page').value}?${params}`;
+    }
+    ['u-page', 'u-source', 'u-medium', 'u-campaign'].forEach((id) => $(id).addEventListener('input', buildUtm));
+    $('u-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('u-out').value); } catch (e) { $('u-out').select(); document.execCommand('copy'); }
+      $('u-copy').textContent = 'Copiado';
+      setTimeout(() => { $('u-copy').textContent = 'Copiar'; }, 1500);
+    });
+    buildUtm();
+    load();
+  })();
+  </script>
+</body>
+</html>
