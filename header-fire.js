@@ -5,7 +5,7 @@ const fireRenderers = new Map();
 const fireOnScreen = new Map(fireCanvases.map((canvas) => [canvas, true]));
 
 function createFireRenderer(canvas) {
-  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false, depth: false });
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
   if (!gl) return null;
 
   const vertexSource = `
@@ -72,7 +72,10 @@ function createFireRenderer(canvas) {
 
       vec3 color = mix(vec3(.74, .085, .008), vec3(1.0, .39, .065), smoothstep(.08, .70, heat));
       color = mix(color, vec3(1.0, .82, .48), smoothstep(.70, 1.0, max(heat, embers * 1.8)));
-      gl_FragColor = vec4(color, clamp(max(heat * .94, embers) + glow, 0.0, 1.0));
+      // premultiplied alpha: Safari (iPhone) draws a solid box when color is not scaled by alpha
+      float alpha = clamp(max(heat * .94, embers) + glow, 0.0, 1.0);
+      alpha *= smoothstep(0.0, 6.0, min(p.x, uSize.x - p.x));   // fade the left/right edges of the canvas
+      gl_FragColor = vec4(color * alpha, alpha);
     }
   `;
 
