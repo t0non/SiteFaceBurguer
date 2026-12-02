@@ -3416,3 +3416,13 @@ body .home-supply .home-benefits li { font-size: 18px !important; line-height: 1
 /* Logística própria: sem a bola azul atrás da van (cobria título e texto no celular) */
 body .owned-logistics-visual::before { content: none !important; display: none !important; }
 body .owned-logistics-route { display: none !important; }
+
+/* =====================================================================
+   LOGÍSTICA — contorno cinza em "Seu estoque em dia."
+   ===================================================================== */
+body .owned-logistics-title span:first-child {
+  text-shadow:
+    .035em 0 0 #b9c0cc, -.035em 0 0 #b9c0cc, 0 .035em 0 #b9c0cc, 0 -.035em 0 #b9c0cc,
+    .025em .025em 0 #b9c0cc, -.025em .025em 0 #b9c0cc, .025em -.025em 0 #b9c0cc, -.025em -.025em 0 #b9c0cc;
+  padding-inline: .04em;
+}

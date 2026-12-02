@@ -27,8 +27,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=126" />
-    <link rel="stylesheet" href="/catalogo.css?v=1" />
+    <link rel="stylesheet" href="/styles.css?v=127" />
+    <link rel="stylesheet" href="/catalogo.css?v=4" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -107,7 +107,7 @@
     {
       "@type": "ItemList",
       "@id": "https://faceburguerdistribuidora.com.br/produtos/molhos#lista",
-      "name": "Molhos para hamburguerias em BH",
+      "name": "Molhos para hamburguerias do galão ao sachê em BH e região",
       "numberOfItems": 30,
       "itemListElement": [
         {
@@ -352,32 +352,43 @@
     </header>
 
     <main>
-      <section class="cat-hero" id="catHero" aria-labelledby="categoryTitle">
-        <div class="cat-hero-inner">
-          <div class="cat-hero-copy">
-            <nav class="breadcrumb" aria-label="Você está aqui"><a href="/">Home</a> › <a href="/produtos">Produtos</a> › <span id="heroCrumb">Molhos</span></nav>
-            <p class="cat-hero-eyebrow" id="heroEyebrow">Das marcas que o cliente conhece</p>
-            <h1 id="categoryTitle">Molhos para hamburguerias em BH</h1>
-            <p class="cat-hero-text" id="heroText">Catchup, maionese, mostarda, barbecue e molhos especiais, em galão para a cozinha e sachê para o delivery.</p>
-            <div class="cat-hero-actions">
-              <a class="btn-primary" href="#produtos">Ver produtos</a>
-              <a class="btn-ghost" href="https://wa.me/5531972627534?text=Ol%C3%A1%21%20Vim%20do%20site%20e%20quero%20falar%20com%20um%20vendedor." target="_blank" rel="noopener noreferrer">Falar com vendedor</a>
-            </div>
-          </div>
-          <div class="cat-hero-art" aria-hidden="true">
-            <div class="cat-hero-products" id="heroProducts"><img src="/assets/products/catchup-galao-predilecta.webp" alt="" style="--i:0"><img src="/assets/products/maionese-mareia-bag.webp" alt="" style="--i:1"><img src="/assets/products/mostarda-galao-mareia.webp" alt="" style="--i:2"></div>
-            <img class="cat-hero-mascot" src="/assets/mascote/mascote-faceburguer.svg" alt="" />
+      <section class="home-hero cat-video-hero" id="catHero" aria-labelledby="categoryTitle">
+        <div class="home-hero-bg" aria-hidden="true">
+          <video class="home-hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-poster.webp?v=2">
+            <source src="/assets/video/hero.mp4?v=2" type="video/mp4" />
+          </video>
+        </div>
+        <div class="home-hero-inner">
+          <nav class="home-hero-eyebrow hero-crumb" aria-label="Você está aqui"><a href="/">Home</a> › <a href="/produtos">Produtos</a> › <span>Molhos</span></nav>
+          <h1 id="categoryTitle">Molhos para hamburguerias <span class="hl-blend hl-logo">do galão ao sachê</span> <span class="hl-city"><svg class="hl-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2Z"/></svg>em&nbsp;BH e&nbsp;região</span></h1>
+          <p class="home-hero-text">Catchup, maionese, mostarda, barbecue e molhos especiais, em galão para a cozinha e sachê para o delivery. Entrega própria em <strong>BH e região</strong>.</p>
+          <div class="home-hero-actions">
+            <a class="btn-primary hero-fire-cta" href="#produtos"><canvas class="fire-canvas" aria-hidden="true"></canvas><span class="hero-fire-label">Montar meu pedido</span></a>
           </div>
         </div>
       </section>
 
-      <section class="benefits" aria-label="Vantagens">
-        <ul class="benefits-inner">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.5 12 3 3 7.5v9L12 21l9-4.5v-9zM12 5.2l6.5 3.2L12 11.6 5.5 8.4 12 5.2zM5 10l6 3v5.7l-6-3V10zm8 8.7V13l6-3v5.7l-6 3z"/></svg><span><strong>Atacado e varejo</strong><small>Do pacote à caixa fechada</small></span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 22l4.4-2.2c1.1.3 2.3.5 3.6.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3zm-4 9.7a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg><span><strong>Pedido pelo WhatsApp</strong><small>Monte a lista e envie de uma vez</small></span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10l-2.6 6.2A6 6 0 1 1 9.6 8.2L7 2zm5 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 1.6 1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3L12 11.6z"/></svg><span><strong>Mais de 30 anos</strong><small>de experiência no mercado</small></span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.3l6.6-.8L12 2.5z"/></svg><span><strong>Marcas que vendem</strong><small>Heinz, Sadia, Perdigão, McCain e mais</small></span></li>
-        </ul>
+      <section class="home-supply" aria-labelledby="supplyTitle">
+        <div class="home-supply-inner">
+          <div class="home-supply-portrait">
+            <img src="/assets/opt/mascote-faceburguer.webp" alt="Mascote da Face Burguer apresentando os produtos" width="800" height="731" loading="lazy" decoding="async" />
+          </div>
+          <h2 id="supplyTitle">Molhos para seu lanche<br class="supply-title-break" /><span>ter mais sabor.<img class="supply-headline-art" src="/assets/opt/icone-vender-mais.webp" alt="" width="144" height="96" loading="lazy" decoding="async" /></span></h2>
+          <ul class="home-benefits">
+            <li>
+              <span class="home-benefit-icon"><img src="/assets/icons/fitted/delivery.webp" alt="" width="90" height="90" loading="lazy" decoding="async" /></span>
+              Entrega rápida em BH e região</li>
+            <li>
+              <span class="home-benefit-icon"><img src="/assets/icons/fitted/pricing.webp" alt="" width="90" height="90" loading="lazy" decoding="async" /></span>
+              Consulte frete grátis para sua região</li>
+            <li>
+              <span class="home-benefit-icon"><img src="/assets/icons/fitted/brands.webp" alt="" width="90" height="90" loading="lazy" decoding="async" /></span>
+              Marcas que seu cliente já conhece</li>
+            <li>
+              <span class="home-benefit-icon"><img src="/assets/icons/fitted/support.webp" alt="" width="90" height="90" loading="lazy" decoding="async" /></span>
+              Consultor no WhatsApp: pediu, confirmou, entregou</li>
+          </ul>
+        </div>
       </section>
 
       <section class="products-page" id="produtos">
@@ -433,7 +444,7 @@
 
     <footer class="site-footer"><div class="footer-main"><a class="footer-logo" href="/"><img src="/logo_faceburguer.avif" alt="Distribuidora Face Burguer" /></a><span class="footer-divider"></span><nav aria-label="Navegação do rodapé"><a href="/">Home</a><a href="/sobre">Sobre nós</a><a href="/produtos">Produtos</a><a href="/onde-atendemos">Onde atendemos</a><a href="/contato">Contato</a></nav><span class="footer-divider"></span><div class="footer-contact"><a href="https://wa.me/5531972627534?text=Ol%C3%A1%21%20Tenho%20uma%20hamburgueria%20e%20quero%20receber%20a%20tabela%20de%20pre%C3%A7os." target="_blank" rel="noopener noreferrer">Fale conosco: <strong>(31) 97262-7534</strong></a><span>R. José André Luiz, 588 &ndash; Inconfidentes, Contagem &ndash; MG</span><a href="https://www.instagram.com/faceburguerdistribuidora/" target="_blank" rel="noopener noreferrer">@faceburguerdistribuidora</a></div></div><div class="copyright">Copyright 2026 | Todos os direitos reservados | Criado por MRLO Design</div></footer>
     <script src="/products.js?v=11"></script>
-    <script src="/script.js?v=15"></script>
+    <script src="/script.js?v=16"></script>
     <script src="/header-fire.js?v=4" defer></script>
   </body>
 </html>

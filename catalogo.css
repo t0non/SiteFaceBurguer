@@ -18,3 +18,34 @@
 .catalog-faq-list details p{margin:0 0 18px;font-size:15.5px;line-height:1.7;color:#34425e}
 @media(max-width:850px){.catalog-seo-inner{grid-template-columns:1fr;gap:36px}}
 @media(max-width:600px){.catalog-seo{padding:52px 20px}.catalog-seo h2{font-size:26px}.catalog-seo-copy p{font-size:15.5px;line-height:1.65}.catalog-faq-list summary{font-size:16px}}
+
+/* Hero das páginas de catálogo: mesmo hero da home (vídeo + headline), sem ocupar a tela inteira */
+body .cat-video-hero { min-height: clamp(460px, 68vh, 640px); }
+body .hero-crumb { gap: .55em; flex-wrap: wrap; }
+body .hero-crumb a { color: inherit; text-decoration: none; }
+body .hero-crumb a:hover { text-decoration: underline; }
+body .hero-crumb span { opacity: .85; }
+@media (max-width: 767px) {
+  body .cat-video-hero { min-height: 78svh; }
+  body .cat-video-hero .home-hero-inner { padding-bottom: 32px !important; }
+}
+
+/* Visual limpo: fundo branco, cards sem sombra/degradê, cores sólidas */
+body .products-page { background: #fff; }
+body .product-card { border: 1px solid #e6e8ee; border-radius: 8px; box-shadow: none; transition: border-color .2s; }
+body .product-card:hover { transform: none; box-shadow: none; border-color: #113080; outline: 1px solid #113080; outline-offset: -1px; }
+body .product-photo { background: #fff; border-bottom: 1px solid #eef0f4; }
+body .product-card:hover .product-photo img { transform: none; }
+body .promo-tile { border-radius: 8px; box-shadow: none; }
+body .promo-blue { background: #113080; }
+body .promo-red { background: #ad0011; }
+body .promo-light { background: #f5f7fb; box-shadow: inset 0 0 0 1px #e1e6f0; }
+body .catalog-seo { background: #fff; border-top: 1px solid #e6e8ee; }
+body .catalog-seo-cats a { background: #fff; }
+body .catalog-faq-list summary::after { background: #f3f5f7; }
+
+/* Botões retos no catálogo */
+body .product-card .add-btn,
+body .product-card .qty,
+body .product-card .qty button { border-radius: 0; }
+body .product-card .qty button { box-shadow: none; }

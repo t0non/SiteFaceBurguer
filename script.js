@@ -141,6 +141,9 @@ if (productGallery && products.length) {
   if (queryCategory && CATEGORY_PAGES[queryCategory] && !document.body.dataset.categoria) {
     location.replace(CATEGORY_PAGES[queryCategory]);
   }
+  if (queryCategory && document.body.dataset.categoria) {
+    history.replaceState(null, '', location.pathname + location.hash); // keep the address clean after a redirect
+  }
   const requested = document.body.dataset.categoria || queryCategory;
   let activeCategory = categoryNames.find((category) => slugify(category) === requested) || 'Todos';
 
